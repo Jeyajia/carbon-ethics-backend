@@ -1,59 +1,119 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🌿 Carbon Ethics - Backend API Service
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[![Laravel Version](https://img.shields.io/badge/Laravel-11.x-red.svg)](https://laravel.com)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-## About Laravel
+API Service ini dikembangkan sebagai bagian dari tantangan teknis untuk sistem manajemen produk konservasi lingkungan dan pemrosesan pesanan (checkout). Sistem ini dibangun menggunakan **Laravel 11** dan **Laravel Sanctum** untuk keamanan autentikasi.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🚀 Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+* **Autentikasi Robust**: Registrasi, Login, dan Logout menggunakan Bearer Token (Laravel Sanctum).
+* **Katalog Produk**: Manajemen data produk (Bibit Mangrove, Bakau, dll) dengan sistem status.
+* **Sistem Pesanan (Order)**: Logika checkout otomatis yang menghitung total harga berdasarkan item yang dipilih.
+* **Database Seeding**: Skrip otomatis untuk mengisi data awal user dan produk untuk keperluan testing.
+* **Response JSON Standar**: Format API yang konsisten untuk memudahkan integrasi Frontend.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 🛠️ Persyaratan Sistem
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+* PHP >= 8.2
+* Composer
+* MySQL / MariaDB
+* Laravel 11
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 📥 Instalasi & Setup
 
-### Premium Partners
+Ikuti langkah-langkah berikut untuk menjalankan project di lingkungan lokal Anda:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+1.  **Clone Repository**
+    ```bash
+    git clone [https://github.com/Jeyajia/carbon-ethics-backend.git](https://github.com/Jeyajia/carbon-ethics-backend.git)
+    cd carbon-ethics-backend
+    ```
 
-## Contributing
+2.  **Instal Dependensi**
+    ```bash
+    composer install
+    ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+3.  **Konfigurasi Environment**
+    Salin file `.env.example` menjadi `.env` dan sesuaikan pengaturan database Anda:
+    ```bash
+    cp .env.example .env
+    ```
 
-## Code of Conduct
+4.  **Generate App Key**
+    ```bash
+    php artisan key:generate
+    ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+5.  **Migrasi & Seeding Database**
+    Jalankan perintah ini untuk membuat tabel dan mengisi data awal (User & Produk):
+    ```bash
+    php artisan migrate:fresh --seed
+    ```
 
-## Security Vulnerabilities
+6.  **Jalankan Server**
+    ```bash
+    php artisan serve
+    ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## 🔑 Kredensial Testing (Default Seeder)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Anda dapat menggunakan akun berikut untuk menguji fitur yang membutuhkan autentikasi:
+
+* **Email**: `admin@gmail.com`
+* **Password**: `password123`
+
+---
+
+## 📋 Daftar Endpoint API
+
+### 🔐 Autentikasi
+| Method | Endpoint | Fungsi | Akses |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/register` | Daftar akun baru | Public |
+| `POST` | `/api/login` | Masuk & dapatkan token | Public |
+| `POST` | `/api/logout` | Keluar & hapus token | Bearer Token |
+
+### 🌳 Produk
+| Method | Endpoint | Fungsi | Akses |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/products` | Lihat semua produk | Public |
+| `GET` | `/api/products/{id}` | Detail produk | Public |
+| `POST` | `/api/products` | Tambah produk baru | Bearer Token |
+
+### 🛒 Pesanan (Order)
+| Method | Endpoint | Fungsi | Akses |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/orders` | Proses Checkout | Bearer Token |
+| `GET` | `/api/orders` | Riwayat pesanan user | Bearer Token |
+
+---
+
+## 🧪 Cara Testing Order (Postman)
+
+Untuk melakukan pemesanan, kirimkan request `POST` ke `/api/orders` dengan struktur body sebagai berikut:
+
+```json
+{
+    "items": [
+        {
+            "product_id": 1,
+            "qty": 5
+        }
+    ]
+}
+```
+
+Developer
+Jeahan Fitria Goenadiningrat
+
+© 2026 Carbon Ethics Backend Project.
